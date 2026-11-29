@@ -109,23 +109,53 @@
     <span class="text-xs font-bold uppercase tracking-wider text-news-accent">Podcast · Charlando con Adri Garrido</span>
     <span class="text-xs text-news-muted">30 min</span>
   </div>
-    <div class="mb-4 overflow-hidden rounded-lg border border-news-border bg-[#07152b]">
-  <img
-    src="portada-podcast.jpg"
-    alt="Portada del podcast Sports de ca nostra - Mallorca"
-    class="mx-auto max-h-[28rem] w-full object-contain" />
+   <div id="podcast-player-wrapper" class="relative w-full overflow-hidden rounded-lg border border-news-border bg-[#07152b]" style="padding-top: 56.25%;">
+  <button
+    type="button"
+    id="play-podcast-btn"
+    onclick="activarPodcastDrive()"
+    aria-label="Reproducir podcast Charlando con Adri Garrido"
+    class="group absolute inset-0 flex h-full w-full cursor-pointer items-center justify-center bg-[#07152b] focus:outline-none">
+    <img
+      src="portada-podcast.jpg"
+      alt="Portada del podcast Sports de ca nostra - Charlando con Adri Garrido"
+      class="h-full w-full object-contain transition-transform duration-300 group-hover:scale-[1.02]" />
+    <span class="pointer-events-none absolute inset-0 bg-black/25 transition-colors group-hover:bg-black/35"></span>
+    <span class="pointer-events-none relative z-10 flex h-20 w-20 items-center justify-center rounded-full bg-red-600 text-white shadow-2xl transition-transform duration-200 group-hover:scale-110">
+      <svg class="ml-1 h-9 w-9 fill-current" viewBox="0 0 24 24">
+        <path d="M8 5v14l11-7z" />
+      </svg>
+    </span>
+  </button>
 </div>
-  <div class="mb-4 overflow-hidden rounded-lg border border-news-border bg-[#07152b]">
-  <img
-    src="portada-podcast.jpg"
-    alt="Portada del podcast Sports de ca nostra - Mallorca"
-    class="mx-auto max-h-[28rem] w-full object-contain" />
-</div>
-   <iframe
-      class="absolute top-0 left-0 h-full w-full"
-src="https://drive.google.com/file/d/1IjOyDHAkfn7fnhvL1StJp94C_YrUNg2k/preview"
-      title="Charlando con Adri Garrido - Sports de ca nostra"
-      frameborder="0"
+
+<script>
+  function activarPodcastDrive() {
+    const wrapper = document.getElementById('podcast-player-wrapper');
+    wrapper.innerHTML = `
+      <iframe
+        class="absolute top-0 left-0 h-full w-full"
+        src="https://drive.google.com/file/d/1IjOyDHAkfn7fnhvL1StJp94C_YrUNG2k/preview"
+        title="Charlando con Adri Garrido - Sports de ca nostra"
+        frameborder="0"
+        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+        referrerpolicy="strict-origin-when-cross-origin"
+        allowfullscreen>
+      </iframe>
+    `;
+  }
+</script>
+```[cite: 9, 10]
+
+### Pasos rápidos para aplicarlo
+* Abre `index.html` en GitHub con el icono del **lápiz**[cite: 9].
+* Borra el bloque de la portada estática y el `<div class="relative w-full overflow-hidden rounded" style="padding-top: 56.25%;">...</div>` del reproductor (las líneas 112 a 128 que tenías en tu captura)[cite: 9].
+* Pega el código de arriba en su lugar y pulsa **Commit changes... > Commit changes**[cite: 9].
+* Espera a que termine el despliegue en **Actions** y recarga `[https://sportsdecanostra.github.io](https://sportsdecanostra.github.io)` con **`Cmd + Shift + R`**[cite: 10].
+
+*(Nota: al ser un `<iframe>` externo de Google Drive, en la mayoría de navegadores al pulsar el botón se cargará el reproductor al instante y tendrás que darle un clic más al play dentro de Drive si el navegador bloquea el autoplay con sonido, pero ya no se verá la imagen del estudio antes de pulsar).*
+
+¿Prefieres que use la imagen con el marco dorado (`portada-podcast.jpg`) o la otra imagen sin marco (`Foto IA.jpg`) para esta portada con botón de play[cite: 4, 5]?
       allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
       referrerpolicy="strict-origin-when-cross-origin"
       allowfullscreen>
