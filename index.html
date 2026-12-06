@@ -103,112 +103,6 @@
     </header>
 
     <!-- MAIN CONTENT AREA -->
-
-<!DOCTYPE html>
-<html lang="es" class="scroll-smooth">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Sports de ca nostra - Diari Esportiu Tradicional</title>
-    <!-- Tailwind CSS CDN -->
-    <script src="https://cdn.tailwindcss.com"></script>
-    <!-- FontAwesome Icons -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <!-- Google Fonts -->
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;0,900;1,600&display=swap" rel="stylesheet">
-    <script>
-        tailwind.config = {
-            theme: {
-                extend: {
-                    fontFamily: {
-                        serif: ['"Playfair Display"', 'Georgia', 'serif'],
-                        sans: ['Inter', 'sans-serif'],
-                    },
-                    colors: {
-                        news: {
-                            dark: '#111111',
-                            paper: '#fcfcfc',
-                            muted: '#666666',
-                            border: '#e5e5e5',
-                            accent: '#8b0000'
-                        }
-                    }
-                }
-            }
-        }
-    </script>
-    <style>
-        body { font-family: 'Inter', sans-serif; background-color: #f8f9fa; color: #1a1a1a; }
-        .font-headline { font-family: 'Playfair Display', Georgia, serif; }
-        .newspaper-border { border-top: 3px double #1a1a1a; border-bottom: 1px solid #1a1a1a; }
-    </style>
-</head>
-<body class="min-h-screen flex flex-col antialiased selection:bg-black selection:text-white">
-
-    <!-- Toast Notifications Container -->
-    <div id="toast-container" class="fixed bottom-6 right-6 z-50 flex flex-col gap-3 pointer-events-none"></div>
-
-    <!-- CLASSIC TOP BAR -->
-    <div class="bg-black text-white text-xs py-2 px-4 border-b border-neutral-800">
-        <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-2">
-            <div id="current-date-display" class="font-medium tracking-wide text-neutral-300">
-                <!-- Fecha actual -->
-            </div>
-            <div class="flex flex-wrap items-center justify-center gap-3 sm:gap-4 text-neutral-300 font-medium">
-                <span><i class="fa-solid fa-envelope mr-1"></i> sportsdecanostra@gmail.com</span>
-                <span class="hidden sm:inline">·</span>
-                <button onclick="openAboutModal()" class="hover:text-white underline decoration-neutral-500 underline-offset-4 transition-colors">
-                    <i class="fa-solid fa-circle-info mr-1"></i> Quiénes somos
-                </button>
-                <span class="hidden sm:inline">·</span>
-                <button onclick="requestAdminAccess()" class="hover:text-white underline decoration-neutral-500 underline-offset-4 transition-colors font-bold text-neutral-400">
-                    <i class="fa-solid fa-lock mr-1"></i> Acceso Redacción
-                </button>
-            </div>
-        </div>
-    </div>
-
-    <!-- CLASSIC NEWSPAPER HEADER -->
-    <header class="bg-white border-b border-news-border shadow-sm">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 text-center space-y-3">
-            <div class="text-xs uppercase tracking-[0.3em] text-news-muted font-semibold">
-                Publicación periódica independiente de información deportiva local
-            </div>
-            <h1 onclick="switchTab('home')" class="font-headline text-4xl sm:text-6xl md:text-7xl font-black tracking-tight text-neutral-900 cursor-pointer hover:opacity-90 transition-opacity">
-                Sports de ca nostra
-            </h1>
-            <div class="text-xs uppercase tracking-widest text-news-accent font-bold pt-1">
-                Crónicas, resultados y análisis deportivo · Edición Digital
-            </div>
-        </div>
-
-        <!-- NAVIGATION BAR -->
-        <nav class="newspaper-border bg-white sticky top-0 z-40">
-            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex items-center justify-between h-12 overflow-x-auto">
-                <div class="flex items-center gap-1 sm:gap-6 text-sm font-bold uppercase tracking-wider whitespace-nowrap">
-                    <button onclick="switchTab('home')" id="nav-home" class="nav-btn py-3 px-3 border-b-2 border-black text-black transition-all">
-                        Inicio
-                    </button>
-                    <button onclick="switchTab('news')" id="nav-news" class="nav-btn py-3 px-3 border-b-2 border-transparent text-neutral-600 hover:text-black transition-all">
-                        Noticias & Artículos
-                    </button>
-                    <button onclick="switchTab('scores')" id="nav-scores" class="nav-btn py-3 px-3 border-b-2 border-transparent text-neutral-600 hover:text-black transition-all">
-                        Resultados
-                    </button>
-                    <button onclick="requestAdminAccess()" id="nav-admin" class="nav-btn hidden py-3 px-3 border-b-2 border-transparent text-news-accent hover:opacity-80 transition-all font-black">
-                        <i class="fa-solid fa-pen-to-square mr-1"></i> Gestionar Contenidos
-                    </button>
-                </div>
-                <div id="admin-quick-btn" class="hidden items-center gap-3">
-                    <button onclick="openCreateModal('news')" class="bg-black hover:bg-neutral-800 text-white px-4 py-1.5 rounded text-xs font-bold uppercase tracking-wider transition-all">
-                        <i class="fa-solid fa-plus mr-1"></i> Nueva Noticia
-                    </button>
-                </div>
-            </div>
-        </nav>
-    </header>
-
-    <!-- MAIN CONTENT AREA -->
     <main class="flex-grow max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-12">
 
         <!-- PRESENTATION VIDEO SECTION -->
@@ -567,7 +461,8 @@
                 category: 'Otros',
                 author: 'Redacción Sports de ca nostra',
                 date: '6 de diciembre de 2026',
-                image: 'portada-pickleball.jpg',
+                image: 'https://www.google.com/url?sa=t&source=web&rct=j&url=https%3A%2F%2Fwww.pickleball-mallorca.com%2F&ved=0CBcQjRxqFwoTCICuiu-nv5gDFQAAAAAdAAAAABA3&opi=89978449',
+                imageSource: 'pickleball-mallorca.com',
                 content: `Durante años, quienes querían saber del <strong>pickleball</strong> solo lo veían en vídeos de internet o en redes sociales, casi siempre grabados en <strong>Estados Unidos</strong>, donde ya mueve a millones de personas.
 
 Ahora, esa distancia se hace más corta. En <strong>Marratxí</strong>, en <strong>Menorca</strong> y en otros puntos de las <strong>Islas</strong>, el <strong>pickleball</strong> pasa de ser algo que se ve en el móvil a convertirse en <strong>pistas reales</strong>, planes de fin de semana y un proyecto que empieza a tomar forma.
