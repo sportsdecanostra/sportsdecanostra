@@ -448,7 +448,7 @@
         document.getElementById('current-date-display').textContent = todayStr.charAt(0).toUpperCase() + todayStr.slice(1);
 
         // Versión oficial de edición para sincronizar los datos en cualquier dispositivo
-        const EDITION_VERSION = 'v11_pickleball_lead';
+        const EDITION_VERSION = 'v12_pickleball_clean';
         const ADMIN_SECRET = 'canostra2026';
         // Enlace incrustable de Google Drive del vídeo de presentación
         const VIDEO_EMBED_URL = 'https://drive.google.com/file/d/1Iq_-owtXoJAUXAkGmwQLshmM1GJvO_gF/preview';
@@ -461,7 +461,7 @@
                 category: 'Otros',
                 author: 'Redacción Sports de ca nostra',
                 date: '6 de diciembre de 2026',
-                image: 'https://www.google.com/url?sa=t&source=web&rct=j&url=https%3A%2F%2Fwww.pickleball-mallorca.com%2F&ved=0CBcQjRxqFwoTCICuiu-nv5gDFQAAAAAdAAAAABA3&opi=89978449',
+                image: 'portada-pickleball.jpg',
                 imageSource: 'pickleball-mallorca.com',
                 content: `Durante años, quienes querían saber del <strong>pickleball</strong> solo lo veían en vídeos de internet o en redes sociales, casi siempre grabados en <strong>Estados Unidos</strong>, donde ya mueve a millones de personas.
 
@@ -988,7 +988,7 @@ Finalmente, se quiso celebrar el presente y el futuro del fútbol balear a trav�
                     <div class="flex items-center justify-between py-2">
                         <span class="font-bold text-sm truncate w-5/12">${s.homeTeam}</span>
                         <div class="bg-black text-white px-3 py-1 rounded-lg font-mono font-bold tracking-widest text-base">
-                            ${s.homeGoals} - ${s.awayGoals}
+                            ${s.homeGoals} -${s.awayGoals}
                         </div>
                         <span class="font-bold text-sm truncate w-5/12 text-right">${s.awayTeam}</span>
                     </div>
@@ -1031,7 +1031,7 @@ Finalmente, se quiso celebrar el presente y el futuro del fútbol balear a trav�
                     <div class="bg-neutral-50 border border-news-border p-3.5 rounded-xl flex flex-col sm:flex-row sm:items-center justify-between gap-4">
                         <div class="min-w-0 flex-1">
                             <span class="text-[10px] font-bold uppercase tracking-wider text-news-muted">${s.sport}</span>
-                            <h4 class="text-sm font-bold text-neutral-900 truncate">${s.homeTeam} <span class="font-mono text-black">${s.homeGoals} - ${s.awayGoals}</span> ${s.awayTeam}</h4>
+                            <h4 class="text-sm font-bold text-neutral-900 truncate">${s.homeTeam} <span class="font-mono text-black">${s.homeGoals} - ${s.awayGoals}</span>${s.awayTeam}</h4>
                             <span class="text-[11px] text-neutral-500">Estado: ${s.status}</span>
                         </div>
                         <div class="flex items-center gap-2 self-end sm:self-center">
@@ -1211,69 +1211,3 @@ Finalmente, se quiso celebrar el presente y el futuro del fútbol balear a trav�
                 <div class="flex items-center justify-between pb-4 border-b border-news-border">
                     <button onclick="closeReader()" class="bg-black hover:bg-neutral-800 text-white px-4 py-2 rounded-lg text-xs font-bold uppercase tracking-wider transition-all flex items-center gap-2">
                         <i class="fa-solid fa-arrow-left"></i> Volver a la portada
-                    </button>
-                    <span class="text-xs uppercase font-bold text-news-accent tracking-widest bg-news-accent/10 px-3 py-1 rounded">${item.category}</span>
-                </div>
-                <div class="space-y-4">
-                    <h1 class="font-headline text-3xl sm:text-5xl font-black text-neutral-900 leading-tight">${item.title}</h1>
-                    <p class="font-headline text-lg sm:text-xl font-bold text-neutral-700 italic border-l-4 border-news-accent pl-4">${item.subtitle || ''}</p>
-                    <div class="flex flex-wrap items-center gap-6 text-xs text-news-muted py-3 border-y border-news-border">
-                        <span><i class="fa-solid fa-user mr-1.5 text-black"></i> Por <strong>${item.author}</strong></span>
-                        <span><i class="fa-solid fa-calendar mr-1.5 text-black"></i> ${item.date}</span>
-                    </div>
-                </div>
-                ${item.image ? `
-                    <div class="my-6 space-y-1">
-                        <div class="rounded-xl overflow-hidden max-h-[500px] bg-neutral-100 border border-news-border">
-                            <img src="${item.image}" alt="${stripHtml(item.title)}" class="w-full h-full object-cover" onerror="this.src='https://placehold.co/800x500/e5e5e5/111111?text=Pickleball+Balears'">
-                        </div>
-                        ${item.imageSource ? `<p class="text-[11px] text-neutral-500">Fuente: ${item.imageSource}</p>` : ''}
-                    </div>
-                ` : ''}
-                <div class="text-neutral-900 text-base sm:text-lg leading-relaxed whitespace-pre-line space-y-4 pt-4 font-serif">
-                    ${item.content}
-                </div>
-                <div class="pt-8 border-t border-news-border flex flex-col sm:flex-row gap-4 justify-between items-center">
-                    <button onclick="closeReader()" class="bg-neutral-100 hover:bg-neutral-200 text-neutral-900 px-5 py-2.5 rounded-lg text-xs font-bold uppercase tracking-wider transition-all">
-                        <i class="fa-solid fa-arrow-left mr-1"></i> Volver
-                    </button>
-                    <span class="text-xs text-news-muted font-mono">Sports de ca nostra &bull; sportsdecanostra@gmail.com</span>
-                </div>
-            `;
-
-            window.scrollTo({ top: 0, behavior: 'smooth' });
-        }
-
-        function closeReader() {
-            const readerView = document.getElementById('active-article-reader');
-            if (readerView) {
-                readerView.classList.add('hidden');
-            }
-            switchTab('home');
-        }
-
-        function openAboutModal() {
-            const m = document.getElementById('about-modal');
-            m.classList.remove('hidden');
-            m.classList.add('flex');
-        }
-
-        function closeAboutModal() {
-            const m = document.getElementById('about-modal');
-            m.classList.add('hidden');
-            m.classList.remove('flex');
-        }
-
-        window.onload = function() {
-            if (VIDEO_EMBED_URL) {
-                const wrapper = document.getElementById('video-wrapper');
-                wrapper.innerHTML = `<iframe src="${VIDEO_EMBED_URL}" class="w-full h-full border-0" allow="autoplay; fullscreen" allowfullscreen></iframe>`;
-            }
-            updateAdminVisibility();
-            renderAll();
-        }
-    </script>
-</body>
-</html>
-
-        
