@@ -103,49 +103,578 @@
     </header>
 
     <!-- MAIN CONTENT AREA -->
-  <div class="my-6 rounded-lg border border-news-border bg-white p-4 shadow-sm">
-  <div class="mb-3 flex items-center justify-between">
-    <span class="text-xs font-bold uppercase tracking-wider text-news-accent">Una charla con Adrián Garrido</span>
-    <span class="text-xs text-news-muted">30 min</span>
-  </div>
+ <!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sports de ca nostra - Diari Esportiu Tradicional</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;0,900;1,600&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        serif: ['"Playfair Display"', 'Georgia', 'serif'],
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        news: {
+                            dark: '#111111',
+                            paper: '#fcfcfc',
+                            muted: '#666666',
+                            border: '#e5e5e5',
+                            accent: '#8b0000'
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body { font-family: 'Inter', sans-serif; background-color: #f8f9fa; color: #1a1a1a; }
+        .font-headline { font-family: 'Playfair Display', Georgia, serif; }
+        .newspaper-border { border-top: 3px double #1a1a1a; border-bottom: 1px solid #1a1a1a; }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col antialiased selection:bg-black selection:text-white">
 
-  <div id="podcast-player-wrapper" class="relative mx-auto max-h-[460px] w-full overflow-hidden rounded-lg border border-news-border bg-[#07152b]" style="aspect-ratio: 16 / 10;">
-    <button
-      type="button"
-      id="play-podcast-btn"
-      onclick="activarPodcastDrive()"
-      aria-label="Reproducir Una charla con Adrián Garrido"
-      class="group absolute inset-0 flex h-full w-full cursor-pointer items-center justify-center bg-[#07152b] focus:outline-none">
-      <img
-        src="portada-podcast.jpg"
-        alt="Portada del podcast Sports de ca nostra - Una charla con Adrián Garrido"
-        class="h-full w-full object-contain transition-transform duration-300 group-hover:scale-[1.02]" />
-      <span class="pointer-events-none absolute inset-0 bg-black/25 transition-colors group-hover:bg-black/35"></span>
-      <span class="pointer-events-none relative z-10 flex h-16 w-16 items-center justify-center rounded-full bg-red-600 text-white shadow-2xl transition-transform duration-200 group-hover:scale-110">
-        <svg class="ml-1 h-8 w-8 fill-current" viewBox="0 0 24 24">
-          <path d="M8 5v14l11-7z" />
-        </svg>
-      </span>
-    </button>
-  </div>
-</div>
+    <!-- Toast Notifications Container -->
+    <div id="toast-container" class="fixed bottom-6 right-6 z-50 flex flex-col gap-3 pointer-events-none"></div>
 
-<script>
-  function activarPodcastDrive() {
-    const wrapper = document.getElementById('podcast-player-wrapper');
-    wrapper.innerHTML = `
-      <iframe
-        class="absolute top-0 left-0 h-full w-full"
-        src="https://drive.google.com/file/d/1IjOyDHAkfn7fnhvL1StJp94C_YrUNg2k/preview"
-        title="Charlando con Adri Garrido - Sports de ca nostra"
-        frameborder="0"
-        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-        referrerpolicy="strict-origin-when-cross-origin"
-        allowfullscreen>
-      </iframe>
-    `;
-  }
-</script>
+    <!-- CLASSIC TOP BAR -->
+    <div class="bg-black text-white text-xs py-2 px-4 border-b border-neutral-800">
+        <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-2">
+            <div id="current-date-display" class="font-medium tracking-wide text-neutral-300">
+                <!-- Fecha actual -->
+            </div>
+            <div class="flex flex-wrap items-center justify-center gap-3 sm:gap-4 text-neutral-300 font-medium">
+                <span><i class="fa-solid fa-envelope mr-1"></i> sportsdecanostra@gmail.com</span>
+                <span class="hidden sm:inline">·</span>
+                <button onclick="openAboutModal()" class="hover:text-white underline decoration-neutral-500 underline-offset-4 transition-colors">
+                    <i class="fa-solid fa-circle-info mr-1"></i> Quiénes somos
+                </button>
+                <span class="hidden sm:inline">·</span>
+                <button onclick="requestAdminAccess()" class="hover:text-white underline decoration-neutral-500 underline-offset-4 transition-colors font-bold text-neutral-400">
+                    <i class="fa-solid fa-lock mr-1"></i> Acceso Redacción
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- CLASSIC NEWSPAPER HEADER -->
+    <header class="bg-white border-b border-news-border shadow-sm">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 text-center space-y-3">
+            <div class="text-xs uppercase tracking-[0.3em] text-news-muted font-semibold">
+                Publicación periódica independiente de información deportiva local
+            </div>
+            <h1 onclick="switchTab('home')" class="font-headline text-4xl sm:text-6xl md:text-7xl font-black tracking-tight text-neutral-900 cursor-pointer hover:opacity-90 transition-opacity">
+                Sports de ca nostra
+            </h1>
+            <div class="text-xs uppercase tracking-widest text-news-accent font-bold pt-1">
+                Crónicas, resultados y análisis deportivo · Edición Digital
+            </div>
+        </div>
+
+        <!-- NAVIGATION BAR -->
+        <nav class="newspaper-border bg-white sticky top-0 z-40">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex items-center justify-between h-12 overflow-x-auto">
+                <div class="flex items-center gap-1 sm:gap-6 text-sm font-bold uppercase tracking-wider whitespace-nowrap">
+                    <button onclick="switchTab('home')" id="nav-home" class="nav-btn py-3 px-3 border-b-2 border-black text-black transition-all">
+                        Inicio
+                    </button>
+                    <button onclick="switchTab('news')" id="nav-news" class="nav-btn py-3 px-3 border-b-2 border-transparent text-neutral-600 hover:text-black transition-all">
+                        Noticias & Artículos
+                    </button>
+                    <button onclick="switchTab('scores')" id="nav-scores" class="nav-btn py-3 px-3 border-b-2 border-transparent text-neutral-600 hover:text-black transition-all">
+                        Resultados
+                    </button>
+                    <button onclick="requestAdminAccess()" id="nav-admin" class="nav-btn hidden py-3 px-3 border-b-2 border-transparent text-news-accent hover:opacity-80 transition-all font-black">
+                        <i class="fa-solid fa-pen-to-square mr-1"></i> Gestionar Contenidos
+                    </button>
+                </div>
+                <div id="admin-quick-btn" class="hidden items-center gap-3">
+                    <button onclick="openCreateModal('news')" class="bg-black hover:bg-neutral-800 text-white px-4 py-1.5 rounded text-xs font-bold uppercase tracking-wider transition-all">
+                        <i class="fa-solid fa-plus mr-1"></i> Nueva Noticia
+                    </button>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <!-- MAIN CONTENT AREA -->
+    <main class="flex-grow max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-12">
+
+        <!-- PRESENTATION VIDEO SECTION -->
+        <section id="section-presentation-video" class="bg-white border border-news-border p-6 sm:p-8 rounded-xl shadow-sm">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+                <!-- Columna izquierda: Información editorial del vídeo -->
+                <div class="lg:col-span-7 space-y-4">
+                    <div class="flex items-center gap-2">
+                        <span class="w-2.5 h-2.5 bg-news-accent rounded-full animate-pulse"></span>
+                        <span class="text-xs font-bold uppercase tracking-widest text-news-accent">Editorial Multimedia</span>
+                    </div>
+                    <h2 class="font-headline text-2xl sm:text-3xl font-black text-neutral-900 leading-tight">
+                        Presentación Oficial: Sports de ca nostra
+                    </h2>
+                    <p class="text-sm sm:text-base text-neutral-700 leading-relaxed">
+                        Bienvenido a la edición digital de <strong>Sports de ca nostra</strong>. En este boletín audiovisual te explicamos el propósito de nuestra plataforma: acercar las crónicas deportivas locales, los marcadores en tiempo real y el seguimiento de nuestros equipos de forma cercana, rigurosa e independiente.
+                    </p>
+                    <div class="bg-neutral-50 border-l-4 border-black p-4 rounded-r text-xs text-neutral-600 space-y-1">
+                        <p class="font-bold text-neutral-900 uppercase tracking-wider"><i class="fa-solid fa-microphone-lines mr-1.5"></i> Boletín en Vídeo</p>
+                        <p>Presentación grabada desde redacción para la edición especial del Centenario de la FFIB.</p>
+                    </div>
+                </div>
+
+                <!-- Columna derecha: Reproductor vertical estilizado -->
+                <div class="lg:col-span-5 flex flex-col items-center">
+                    <div id="video-wrapper" class="w-full max-w-[280px] sm:max-w-[310px] aspect-[9/16] bg-neutral-950 rounded-2xl overflow-hidden shadow-xl border-4 border-neutral-900 relative flex items-center justify-center">
+                        <iframe src="https://drive.google.com/file/d/1Iq_-owtXoJAUXAkGmwQLshmM1GJvO_gF/preview" class="w-full h-full border-0" allow="autoplay; fullscreen" allowfullscreen></iframe>
+                    </div>
+                    <div class="mt-2.5 flex flex-col items-center gap-1">
+                        <span class="text-[11px] font-mono text-news-muted">
+                            Presentación Audiovisual &bull; Sports de ca nostra
+                        </span>
+                        <a href="https://drive.google.com/file/d/1Iq_-owtXoJAUXAkGmwQLshmM1GJvO_gF/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="text-[11px] font-bold text-news-accent hover:underline">
+                            <i class="fa-solid fa-up-right-from-square mr-1"></i> Abrir vídeo en pantalla completa
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- TAB 1: HOME (Front Page) -->
+        <section id="tab-home" class="tab-content space-y-10">
+            <div id="lead-article-container" class="grid grid-cols-1 lg:grid-cols-3 gap-8 pb-10 border-b border-news-border">
+                <!-- Carga dinámica -->
+            </div>
+
+            <div class="space-y-4">
+                <div class="border-b-2 border-black pb-2 flex items-center justify-between">
+                    <h3 class="font-headline text-xl font-bold uppercase tracking-wide">Otros Titulares Destacados</h3>
+                    <button onclick="switchTab('news')" class="text-xs font-bold uppercase tracking-wider text-news-accent hover:underline">
+                        Ver todos <i class="fa-solid fa-arrow-right ml-1"></i>
+                    </button>
+                </div>
+                <div id="home-secondary-grid" class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                    <!-- Carga dinámica -->
+                </div>
+            </div>
+        </section>
+
+        <!-- TAB 2: NEWS & ARTICLES -->
+        <section id="tab-news" class="tab-content hidden space-y-8">
+            <div class="bg-white border border-news-border p-6 rounded-xl shadow-sm flex flex-col md:flex-row md:items-center justify-between gap-4">
+                <div>
+                    <h2 class="font-headline text-2xl font-bold">Archivo de Noticias y Crónicas</h2>
+                    <p class="text-sm text-news-muted">Busca por palabra clave o filtra por categoría deportiva.</p>
+                </div>
+                <div class="flex flex-wrap items-center gap-3">
+                    <input type="text" id="news-search" oninput="renderNews()" placeholder="Buscar título..." class="bg-neutral-50 border border-news-border rounded-lg px-3 py-2 text-sm focus:outline-none focus:border-black">
+                    <select id="news-cat-filter" onchange="renderNews()" class="bg-neutral-50 border border-news-border rounded-lg px-3 py-2 text-sm focus:outline-none focus:border-black">
+                        <option value="Todas">Todas las categorías</option>
+                        <option value="Fútbol">Fútbol</option>
+                        <option value="Baloncesto">Baloncesto</option>
+                        <option value="Tenis">Tenis</option>
+                        <option value="Ciclismo">Ciclismo</option>
+                        <option value="Otros">Otros</option>
+                    </select>
+                </div>
+            </div>
+
+            <div id="full-news-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <!-- Carga dinámica -->
+            </div>
+        </section>
+
+        <!-- TAB 3: SCORES & RESULTS -->
+        <section id="tab-scores" class="tab-content hidden space-y-8">
+            <div class="bg-white border border-news-border p-6 rounded-xl shadow-sm flex flex-col md:flex-row md:items-center justify-between gap-4">
+                <div>
+                    <h2 class="font-headline text-2xl font-bold">Resultados y Marcadores</h2>
+                    <p class="text-sm text-news-muted">Marcadores actualizados de la jornada deportiva.</p>
+                </div>
+                <button id="scores-create-btn" onclick="openCreateModal('score')" class="hidden bg-black hover:bg-neutral-800 text-white px-4 py-2.5 rounded-lg text-xs font-bold uppercase tracking-wider transition-all self-start">
+                    <i class="fa-solid fa-plus mr-1"></i> Registrar Resultado
+                </button>
+            </div>
+
+            <div id="full-scores-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <!-- Carga dinámica -->
+            </div>
+        </section>
+
+        <!-- TAB 4: ADMIN / CMS PANEL -->
+        <section id="tab-admin" class="tab-content hidden space-y-8">
+            <div class="bg-white border border-news-border p-6 sm:p-8 rounded-xl shadow-sm space-y-6">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-6 border-b border-news-border">
+                    <div>
+                        <h2 class="font-headline text-2xl font-bold">Panel de Administración de Contenidos (CMS)</h2>
+                        <p class="text-sm text-news-muted">Añade, edita o elimina noticias y resultados. Los cambios se guardan automáticamente en tu navegador.</p>
+                    </div>
+                    <div class="flex flex-wrap items-center gap-3">
+                        <button onclick="openCreateModal('news')" class="bg-black hover:bg-neutral-800 text-white px-4 py-2.5 rounded-lg text-xs font-bold uppercase tracking-wider transition-all">
+                            <i class="fa-solid fa-newspaper mr-1.5"></i> Nueva Noticia
+                        </button>
+                        <button onclick="openCreateModal('score')" class="bg-neutral-200 hover:bg-neutral-300 text-neutral-900 px-4 py-2.5 rounded-lg text-xs font-bold uppercase tracking-wider transition-all">
+                            <i class="fa-solid fa-futbol mr-1.5"></i> Nuevo Resultado
+                        </button>
+                        <button onclick="resetToOfficialEdition()" class="bg-red-50 hover:bg-red-100 text-red-800 border border-red-200 px-4 py-2.5 rounded-lg text-xs font-bold uppercase tracking-wider transition-all">
+                            <i class="fa-solid fa-rotate-left mr-1.5"></i> Restaurar Edición Oficial
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Submenú CMS -->
+                <div class="flex gap-2 border-b border-news-border pb-4">
+                    <button onclick="switchAdminSub('news')" id="admin-sub-news-btn" class="px-4 py-2 rounded-lg text-xs font-bold uppercase tracking-wider transition-all bg-black text-white">
+                        Noticias (<span id="admin-news-count">0</span>)
+                    </button>
+                    <button onclick="switchAdminSub('scores')" id="admin-sub-scores-btn" class="px-4 py-2 rounded-lg text-xs font-bold uppercase tracking-wider transition-all bg-neutral-100 text-neutral-700 hover:bg-neutral-200">
+                        Resultados (<span id="admin-scores-count">0</span>)
+                    </button>
+                </div>
+
+                <!-- Listados -->
+                <div id="admin-sec-news" class="space-y-3">
+                    <div id="admin-news-list" class="space-y-3"></div>
+                </div>
+                <div id="admin-sec-scores" class="space-y-3 hidden">
+                    <div id="admin-scores-list" class="space-y-3"></div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="bg-white border-t border-news-border mt-20 py-12 text-sm text-news-muted">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row items-center justify-between gap-6 text-center md:text-left">
+            <div>
+                <span class="font-headline font-bold text-neutral-900 text-base">SPORTS DE CA NOSTRA</span>
+                <p class="text-xs mt-1">Trabajo académico interactivo - Diario Deportivo Digital</p>
+            </div>
+            <div class="flex flex-wrap justify-center items-center gap-6 text-xs font-bold uppercase tracking-wider">
+                <button onclick="switchTab('home')" class="hover:text-black">Inicio</button>
+                <button onclick="switchTab('news')" class="hover:text-black">Noticias</button>
+                <button onclick="switchTab('scores')" class="hover:text-black">Resultados</button>
+                <button onclick="openAboutModal()" class="hover:text-black">Quiénes somos</button>
+                <button onclick="requestAdminAccess()" class="hover:text-black text-neutral-400"><i class="fa-solid fa-lock mr-1"></i> Redacción</button>
+            </div>
+            <div class="text-xs text-neutral-500 font-mono">
+                sportsdecanostra@gmail.com
+            </div>
+        </div>
+    </footer>
+
+    <!-- MODAL QUIÉNES SOMOS -->
+    <div id="about-modal" class="fixed inset-0 z-50 bg-black/60 backdrop-blur-xs hidden items-center justify-center p-4 overflow-y-auto">
+        <div class="bg-white border border-neutral-300 rounded-xl max-w-lg w-full p-6 sm:p-8 space-y-6 relative shadow-2xl">
+            <button onclick="closeAboutModal()" class="absolute top-6 right-6 w-8 h-8 rounded-lg bg-neutral-100 hover:bg-neutral-200 text-neutral-700 flex items-center justify-center transition-all">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+            <div class="text-xs uppercase font-bold text-news-accent tracking-widest">Sobre Nosotros</div>
+            <h3 class="font-headline text-2xl font-bold text-neutral-900">Sports de ca nostra</h3>
+            <p class="text-neutral-700 text-sm leading-relaxed">
+                <strong>Sports de ca nostra</strong> és un mitjà digital independent creat per cobrir tota l'actualitat esportiva local, comarcal i de les nostres illes. Neix amb la vocació d'apropar les cròniques, els resultats i les històries humanes de cada equip i esportista al nostre lector.
+            </p>
+            <p class="text-neutral-700 text-sm leading-relaxed">
+                Pots posar-te en contacte amb la redacció per enviar cròniques, suggeriments o resultats a través del nostre correu electrònic oficial: <span class="font-mono font-bold text-black">sportsdecanostra@gmail.com</span>.
+            </p>
+            <div class="pt-4 flex justify-end">
+                <button onclick="closeAboutModal()" class="bg-black hover:bg-neutral-800 text-white font-bold px-5 py-2 rounded-lg text-xs uppercase tracking-wider">Entès</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL DE CONFIRMACIÓN PERSONALIZADO -->
+    <div id="confirm-modal" class="fixed inset-0 z-50 bg-black/60 backdrop-blur-xs hidden items-center justify-center p-4">
+        <div class="bg-white border border-neutral-300 rounded-xl max-w-md w-full p-6 space-y-5 shadow-2xl">
+            <div class="flex items-center gap-3 text-red-800">
+                <i class="fa-solid fa-triangle-exclamation text-xl"></i>
+                <h3 class="font-headline text-lg font-bold text-neutral-900">Confirmar acción</h3>
+            </div>
+            <p id="confirm-modal-text" class="text-sm text-neutral-700 leading-relaxed">
+                ¿Estás seguro de que deseas continuar?
+            </p>
+            <div class="flex items-center justify-end gap-3 pt-2">
+                <button type="button" onclick="closeConfirmModal()" class="px-4 py-2 rounded-lg bg-neutral-100 hover:bg-neutral-200 text-neutral-700 text-xs font-bold uppercase tracking-wider">
+                    Cancelar
+                </button>
+                <button type="button" id="confirm-modal-accept" class="px-4 py-2 rounded-lg bg-red-700 hover:bg-red-800 text-white text-xs font-bold uppercase tracking-wider">
+                    Confirmar
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL PARA CREAR / EDITAR -->
+    <div id="content-modal" class="fixed inset-0 z-50 bg-black/60 backdrop-blur-xs hidden items-center justify-center p-4 overflow-y-auto">
+        <div class="bg-white border border-neutral-300 rounded-xl max-w-xl w-full p-6 sm:p-8 space-y-6 relative shadow-2xl my-8">
+            <div class="flex items-center justify-between pb-4 border-b border-news-border">
+                <h3 id="modal-heading" class="font-headline text-xl font-bold text-neutral-900">Añadir Contenido</h3>
+                <button onclick="closeModal()" class="w-8 h-8 rounded-lg bg-neutral-100 hover:bg-neutral-200 text-neutral-700 flex items-center justify-center transition-all">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+
+            <div id="type-selector-container" class="grid grid-cols-2 gap-2 p-1 bg-neutral-100 rounded-lg">
+                <button type="button" onclick="setModalType('news')" id="sel-type-news" class="py-2 rounded-md text-xs font-bold uppercase tracking-wider transition-all bg-black text-white shadow-xs">
+                    Noticia / Crónica
+                </button>
+                <button type="button" onclick="setModalType('score')" id="sel-type-score" class="py-2 rounded-md text-xs font-bold uppercase tracking-wider transition-all text-neutral-600 hover:text-black">
+                    Resultado Deportivo
+                </button>
+            </div>
+
+            <!-- Formulario Noticia -->
+            <form id="modal-form-news" onsubmit="submitNewsForm(event)" class="space-y-4">
+                <input type="hidden" id="news-edit-id">
+                <div>
+                    <label class="block text-xs font-bold uppercase tracking-wider text-neutral-700 mb-1">Título de la Noticia *</label>
+                    <input type="text" id="f-news-title" required placeholder="Ej: Triunfo histórico en el derbi comarcal..." class="w-full bg-neutral-50 border border-news-border rounded-lg px-3 py-2.5 text-sm focus:outline-none focus:border-black">
+                </div>
+                <div>
+                    <label class="block text-xs font-bold uppercase tracking-wider text-neutral-700 mb-1">Subtítulo *</label>
+                    <input type="text" id="f-news-subtitle" required placeholder="Ej: El conjunto local remontó un 0-2 en los últimos minutos..." class="w-full bg-neutral-50 border border-news-border rounded-lg px-3 py-2.5 text-sm focus:outline-none focus:border-black font-semibold">
+                </div>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div>
+                        <label class="block text-xs font-bold uppercase tracking-wider text-neutral-700 mb-1">Categoría *</label>
+                        <select id="f-news-category" class="w-full bg-neutral-50 border border-news-border rounded-lg px-3 py-2.5 text-sm focus:outline-none focus:border-black">
+                            <option value="Fútbol">Fútbol</option>
+                            <option value="Baloncesto">Baloncesto</option>
+                            <option value="Tenis">Tenis</option>
+                            <option value="Ciclismo">Ciclismo</option>
+                            <option value="Otros">Otros</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold uppercase tracking-wider text-neutral-700 mb-1">Autor *</label>
+                        <input type="text" id="f-news-author" required placeholder="Ej: Miquel Riera" class="w-full bg-neutral-50 border border-news-border rounded-lg px-3 py-2.5 text-sm focus:outline-none focus:border-black">
+                    </div>
+                </div>
+                <div>
+                    <label class="block text-xs font-bold uppercase tracking-wider text-neutral-700 mb-1">URL Imagen (Opcional)</label>
+                    <input type="url" id="f-news-image" placeholder="https://images.unsplash.com/photo-..." class="w-full bg-neutral-50 border border-news-border rounded-lg px-3 py-2.5 text-sm focus:outline-none focus:border-black">
+                </div>
+                <div>
+                    <label class="block text-xs font-bold uppercase tracking-wider text-neutral-700 mb-1">Fuente de la Imagen (Opcional)</label>
+                    <input type="text" id="f-news-image-source" placeholder="Ej: pickleball-mallorca.com" class="w-full bg-neutral-50 border border-news-border rounded-lg px-3 py-2.5 text-sm focus:outline-none focus:border-black">
+                </div>
+                <div>
+                    <label class="block text-xs font-bold uppercase tracking-wider text-neutral-700 mb-1">Crónica o Contenido *</label>
+                    <textarea id="f-news-content" rows="4" required placeholder="Escribe la crónica detallada aquí..." class="w-full bg-neutral-50 border border-news-border rounded-lg px-3 py-2.5 text-sm focus:outline-none focus:border-black"></textarea>
+                </div>
+                <div class="flex items-center justify-end gap-3 pt-3 border-t border-news-border">
+                    <button type="button" onclick="closeModal()" class="px-4 py-2 rounded-lg bg-neutral-100 hover:bg-neutral-200 text-neutral-700 text-xs font-bold uppercase tracking-wider">Cancelar</button>
+                    <button type="submit" id="news-submit-btn" class="px-5 py-2 rounded-lg bg-black hover:bg-neutral-800 text-white text-xs font-bold uppercase tracking-wider">Guardar Noticia</button>
+                </div>
+            </form>
+
+            <!-- Formulario Resultado -->
+            <form id="modal-form-score" onsubmit="submitScoreForm(event)" class="space-y-4 hidden">
+                <input type="hidden" id="score-edit-id">
+                <div>
+                    <label class="block text-xs font-bold uppercase tracking-wider text-neutral-700 mb-1">Competición / Deporte *</label>
+                    <input type="text" id="f-score-sport" required placeholder="Ej: Fútbol - Regional Preferent" class="w-full bg-neutral-50 border border-news-border rounded-lg px-3 py-2.5 text-sm focus:outline-none focus:border-black">
+                </div>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div>
+                        <label class="block text-xs font-bold uppercase tracking-wider text-neutral-700 mb-1">Equipo Local *</label>
+                        <input type="text" id="f-score-home" required placeholder="Ej: CE Ca Nostra" class="w-full bg-neutral-50 border border-news-border rounded-lg px-3 py-2.5 text-sm focus:outline-none focus:border-black">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold uppercase tracking-wider text-neutral-700 mb-1">Equipo Visitante *</label>
+                        <input type="text" id="f-score-away" required placeholder="Ej: Penya Esportiva" class="w-full bg-neutral-50 border border-news-border rounded-lg px-3 py-2.5 text-sm focus:outline-none focus:border-black">
+                    </div>
+                </div>
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                    <div>
+                        <label class="block text-xs font-bold uppercase tracking-wider text-neutral-700 mb-1">Goles Local *</label>
+                        <input type="number" id="f-score-homegoals" min="0" required class="w-full bg-neutral-50 border border-news-border rounded-lg px-3 py-2.5 text-sm font-mono focus:outline-none focus:border-black">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold uppercase tracking-wider text-neutral-700 mb-1">Goles Visitante *</label>
+                        <input type="number" id="f-score-awaygoals" min="0" required class="w-full bg-neutral-50 border border-news-border rounded-lg px-3 py-2.5 text-sm font-mono focus:outline-none focus:border-black">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold uppercase tracking-wider text-neutral-700 mb-1">Estado *</label>
+                        <select id="f-score-status" class="w-full bg-neutral-50 border border-news-border rounded-lg px-3 py-2.5 text-sm focus:outline-none focus:border-black">
+                            <option value="Finalizado">Finalizado (FT)</option>
+                            <option value="En Directo">En Directo (LIVE)</option>
+                            <option value="Próximamente">Próximamente</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="flex items-center justify-end gap-3 pt-3 border-t border-news-border">
+                    <button type="button" onclick="closeModal()" class="px-4 py-2 rounded-lg bg-neutral-100 hover:bg-neutral-200 text-neutral-700 text-xs font-bold uppercase tracking-wider">Cancelar</button>
+                    <button type="submit" id="score-submit-btn" class="px-5 py-2 rounded-lg bg-black hover:bg-neutral-800 text-white text-xs font-bold uppercase tracking-wider">Guardar Resultado</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- MODAL ACCESO PRIVADO REDACCIÓN -->
+    <div id="password-modal" class="fixed inset-0 z-50 bg-black/60 backdrop-blur-xs hidden items-center justify-center p-4">
+        <div class="bg-white border border-neutral-300 rounded-xl max-w-sm w-full p-6 space-y-5 shadow-2xl">
+            <div class="flex items-center justify-between border-b border-news-border pb-3">
+                <div class="flex items-center gap-2 text-neutral-900">
+                    <i class="fa-solid fa-shield-halved text-news-accent"></i>
+                    <h3 class="font-headline text-lg font-bold">Acceso Privado</h3>
+                </div>
+                <button onclick="closePasswordModal()" class="w-7 h-7 rounded-lg bg-neutral-100 hover:bg-neutral-200 text-neutral-700 flex items-center justify-center">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+            <form onsubmit="verifyAdminPassword(event)" class="space-y-4">
+                <p class="text-xs text-neutral-600">Introduce la clave de editor para desbloquear las herramientas de publicación y edición.</p>
+                <div>
+                    <input type="password" id="admin-pass-input" required placeholder="Contraseña de editor..." class="w-full bg-neutral-50 border border-news-border rounded-lg px-3 py-2.5 text-sm focus:outline-none focus:border-black">
+                </div>
+                <div class="flex justify-end gap-2">
+                    <button type="button" onclick="closePasswordModal()" class="px-4 py-2 rounded-lg bg-neutral-100 hover:bg-neutral-200 text-neutral-700 text-xs font-bold uppercase tracking-wider">Cancelar</button>
+                    <button type="submit" class="px-4 py-2 rounded-lg bg-black hover:bg-neutral-800 text-white text-xs font-bold uppercase tracking-wider">Entrar</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- JAVASCRIPT LOGIC -->
+    <script>
+        // Fecha actual en castellano
+        const options = { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' };
+        const todayStr = new Date().toLocaleDateString('es-ES', options);
+        document.getElementById('current-date-display').textContent = todayStr.charAt(0).toUpperCase() + todayStr.slice(1);
+
+        // Versión oficial de edición para sincronizar los datos en cualquier dispositivo
+        const EDITION_VERSION = 'v11_pickleball_lead';
+        const ADMIN_SECRET = 'canostra2026';
+        // Enlace incrustable de Google Drive del vídeo de presentación
+        const VIDEO_EMBED_URL = 'https://drive.google.com/file/d/1Iq_-owtXoJAUXAkGmwQLshmM1GJvO_gF/preview';
+        let isAdminAuthenticated = false;
+        const defaultNews = [
+            {
+                id: 'n_pickleball_balears',
+                title: '<strong>El pickleball se hace un hueco en Baleares</strong>',
+                subtitle: '<strong>Con pocas pistas todavía pero cada vez más curiosidad, aficionados, profesionales y directivos explican cómo este deporte que arrasa en Estados Unidos empieza a abrirse hueco en Mallorca y Menorca</strong>',
+                category: 'Otros',
+                author: 'Redacción Sports de ca nostra',
+                date: '6 de diciembre de 2026',
+                image: 'https://www.google.com/url?sa=t&source=web&rct=j&url=https%3A%2F%2Fwww.pickleball-mallorca.com%2F&ved=0CBcQjRxqFwoTCICuiu-nv5gDFQAAAAAdAAAAABA3&opi=89978449',
+                imageSource: 'pickleball-mallorca.com',
+                content: `Durante años, quienes querían saber del <strong>pickleball</strong> solo lo veían en vídeos de internet o en redes sociales, casi siempre grabados en <strong>Estados Unidos</strong>, donde ya mueve a millones de personas.
+
+Ahora, esa distancia se hace más corta. En <strong>Marratxí</strong>, en <strong>Menorca</strong> y en otros puntos de las <strong>Islas</strong>, el <strong>pickleball</strong> pasa de ser algo que se ve en el móvil a convertirse en <strong>pistas reales</strong>, planes de fin de semana y un proyecto que empieza a tomar forma.
+
+<strong>De los reels a la pista</strong>
+
+<strong>Ander Iglesias</strong>, que organiza las <strong>Diadas de Pickleball</strong> en el <strong>Open de Marratxí</strong> junto a <strong>Jaume Marqués</strong>, dueño del club, recuerda haber conocido este deporte hace ya muchos años casi por <strong>Instagram</strong>, cuando en <strong>España</strong> apenas se hablaba él.
+
+Hace tres o cuatro años veía vídeos en los que destacaba su enorme crecimiento en <strong>Estados Unidos</strong>, su expansión creciente en <strong>Asia</strong> y su tímida llegada a <strong>Europa</strong>, y más tarde pudo practicarlo en ciudades como <strong>A Coruña</strong> o <strong>Barcelona</strong>.
+
+Un recorrido similar vivió uno de los aficionados entrevistados, que descubrió el <strong>pickleball</strong> hace unos dos años y medio mientras vivía en <strong>Australia</strong> y empezó a jugarlo hace alrededor de dos en un club de <strong>Byron Bay</strong>.
+
+También una jugadora aficionada cuenta que conoció el deporte hace más de un año gracias a su pareja, que seguía el tema en internet y en los <strong>reels de Instagram</strong>, viendo su auge en <strong>Estados Unidos</strong> y su aterrizaje en <strong>España</strong>. En su caso, no llegó a probarlo hasta hace aproximadamente un mes y medio, cuando se abrieron pistas en <strong>Marratxí</strong>.
+
+Incluso <strong>Júber Avilés</strong>, <strong>jugador profesional de pickleball</strong> y <strong>presidente de la comisión de este deporte en Baleares</strong>, había visto algún vídeo suelto en <strong>YouTube</strong> sin conocer realmente sus reglas ni su dinámica de juego.
+
+Jugó por primera vez gracias a un amigo, el jugador de tenis <strong>Sergio Ventura</strong>, un apasionado de los deportes de raqueta, lo animó a meterse en el <strong>pickleball</strong> al ver que era un deporte nuevo y en pleno crecimiento. Juntos montaron una pista en <strong>Menorca</strong>, empezaron a entrenar y fueron a un <strong>campeonato de España</strong>, donde se engancharon definitivamente.
+
+<strong>"Había visto algún vídeo por YouTube americano, pero la verdad es que no tenía conocimiento de reglas, ni de juego, ni nada"</strong>, recuerda Avilés. Todo cambió cuando su amigo lo invitó a probarlo: <strong>"Me animó para introducirnos en el pickleball, que era un deporte nuevo, que crecía mucho. Empezamos aquí en Menorca, nos montamos una pista él y yo, empezamos a entrenar juntos, fuimos a un campeonato de España que había y a partir de ahí pues no se nos dio mal el campeonato de España ese, y a seguir entrenando y jugando"</strong>.
+
+<strong>Un deporte de rápida adaptación</strong>
+
+Uno de los argumentos que más se repiten entre quienes juegan y quienes organizan actividades es la <strong>rapidez</strong> con la que se puede empezar a jugar un partido con cierto nivel. No hace falta ir con años de entrenamiento para pelotear desde el primer día.
+
+<strong>Ander Iglesias</strong> cuenta que se aprende rápido y que en unos <strong>diez minutos</strong> ya se puede jugar una partida. <strong>"La curva de aprendizaje es muy rápida, que es lo bueno de este deporte. En diez minutos puedes estar jugando una partida y prueba de ello son los sábados, que viene gente que no ha jugado nunca y actualmente ya está jugando partidos"</strong>, asegura. Además, destaca que es un deporte muy <strong>inclusivo</strong>: <strong>"Puede jugar tanto una persona de 70 años como un niño de 10 años"</strong>.
+
+La aficionada que empezó hace mes y medio lo cuenta desde la experiencia de quien nunca había hecho deportes de raqueta. Cree que es más fácil adaptarse que en el <strong>pádel</strong>, que también ha probado, porque la <strong>pala pesa poco</strong> y <strong>no es lesivo</strong>: <strong>"Si tampoco estás en buena forma física pues juegas a un nivel y si no estás en muy buena forma física o no has jugado nunca, puedes jugar pronto"</strong>.
+
+<strong>Júber Avilés</strong> coincide en que es un deporte <strong>sencillo</strong> y apto para muchas edades. <strong>"En 15 minutos ya puede jugar tranquilamente al deporte, o sea, que es fácil, sencillo y no requiere un exceso de preparación física, o sea que va a disfrutar"</strong>, explica.
+
+También destaca que <strong>"puede jugar gente de 10 años como gente de 80 años. De hecho hay categorías más 70, que en pádel y tenis es más difícil ver esas categorías"</strong>.
+
+<strong>La diferencia respecto a los otros deportes de raqueta</strong>
+
+Quienes ya vienen del <strong>tenis</strong> o del <strong>pádel</strong> notan cosas conocidas, pero tienen que cambiar un poco la forma de jugar. Un aficionado que hace pádel en <strong>Mallorca</strong> comenta que las reglas cambian y que la pelota va de otra manera. <strong>"Las reglas son diferentes, luego también la bola corre de otra manera, tienes que jugar un poquito más lento, ser un poco más táctico, pero sí que es verdad que considero que también he visto en vídeos, por ejemplo, que la bola cuando empiezas a tener un nivel corre bastante"</strong>.
+
+<strong>Júber Avilés</strong>, que da clases de tenis y pádel y compite en pádel, explica que hay <strong>tres modalidades</strong>, <strong>dobles</strong>, <strong>mixto</strong> e <strong>individual</strong>. <strong>"Si tú juegas individual, digamos es un partido de tenis. Entonces puedes pegar a la bola, va rápida, te mueves. Luego el dobles ya tiene su especificidad más de pickleball, que es más toque, más en la red"</strong>, detalla el menorquín.
+
+Adaptarse a la pelota, a la pala y a las medidas de la pista lleva un pequeño ajuste, igual que cuando cambias de deporte o de pista. <strong>"Lo que sí que hay que hacer es adaptarse a las nuevas condiciones porque la bola es diferente, la pala es diferente, las medidas son diferentes"</strong>, resume Avilés.
+
+<strong>Los primeros pasos de la federación en las islas</strong>
+
+La estructura del <strong>pickleball</strong> en <strong>Baleares</strong> está arrancando. <strong>Abelardo Oleano</strong>, presidente de la <strong>Federación Balear de Tenis</strong>, explica que la federación lleva un par de años integrando el <strong>pickleball</strong>, mientras que a nivel español lleva tres o cuatro años más y tiene un <strong>comité de competición</strong> para seguir creciendo en torneos que ya son casi mundiales.
+
+Según cuenta, ahora mismo en las islas se juega sobre todo en <strong>Mallorca</strong>. Estuvo hace un par de semanas en un campeonato de tenis en el <strong>Open de Marratxí</strong> y le gustó el resultado: <strong>"Observé las pistas y la construcción nueva que han hecho y la verdad es que se ha quedado muy guapo también"</strong>.
+
+Sobre los torneos, explica que ahora se hacen casi cada semana y que, para el año que viene la federación seguramente sobre <strong>febrero</strong> van a hacer el <strong>campeonato de Baleares</strong>.
+
+En cuanto a quién se apunta, Oleano ve que muchos vienen de deportes de raqueta, como el tenis, y que en <strong>Marratxí</strong> le contaron casos de gente que pasó del tenis al pádel y ahora del pádel al <strong>pickleball</strong>.
+
+Mirando adelante, pide apoyar al cien por cien y anima a los clubes a poner pistas. <strong>"En estos momentos es un deporte que va a ir en aumento seguro. Estados Unidos está desmadrado ya y se va a trasladar todo hacia aquí"</strong>, afirma Oleano.
+
+<strong>La trayectoria de Júber Avilés</strong>
+
+La experiencia de <strong>Júber Avilés</strong> ayuda a entender cómo está el nivel en las islas. Explica que compite con licencia de <strong>Madrid</strong> porque en <strong>Baleares</strong> aún no hay una federación propia de <strong>pickleball</strong> al ser un deporte que está empezando.
+
+Su impulso en la competición llegó en <strong>2025</strong>, cuando cumplió <strong>50 años</strong>, y pudo pasar a la categoría de <strong>mayores de 50</strong>. <strong>"Como cumplí el 25 de julio, pues a partir de ahí ya pude jugar dos torneos más 50 y desde ahora juego más a pickleball"</strong>, cuenta Avilés.
+
+<strong>"Ahora mismo el pickleball no tiene ningún auge porque hay pocos practicantes. Lo que sí que el crecimiento es como el pádel cuándo empezó, pero más exponencial, porque todo es más rápido"</strong>. Recuerda que en <strong>Menorca</strong> ya tienen la pista de <strong>Son Parc</strong> y dos pistas nuevas en <strong>Maó</strong>, y confía en que la gente lo pruebe.
+
+También ha jugado torneos internacionales y recuerda con ilusión haber ido con la selección al <strong>Europeo en Italia</strong>, en el <strong>Foro Itálico</strong>, donde ganaron las <strong>tres categorías</strong>, y haber jugado el <strong>Mundial de Miami</strong>. <strong>"Fíjate que hay más practicantes de pickleball que de pádel en el mundo, porque en Estados Unidos juegan más de 20 millones"</strong>, destaca Júber.
+
+El <strong>pickleball</strong> en las <strong>Illes Balears</strong> vive hoy ese momento de <strong>crecimiento</strong>. Todavía no tiene la masa de jugadores del tenis. Pero ya cuenta con gente con ganas de probarlo y <strong>clubes que empiezan a apostar por él</strong>.`
+            },
+            {
+                id: 'n_atb_troya',
+                title: '"De camino al estadio vengo con la piel de gallina"',
+                subtitle: 'Oscar Troya, técnico del Atlético Baleares, atendió a los medios este pasado viernes con la mirada puesta en el playoff tras una victoria muy trabajada a domicilio ante el Elche llicitano',
+                category: 'Fútbol',
+                author: 'Redacción Sports de ca nostra',
+                date: '22 de noviembre de 2026',
+                image: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSFmtqbiRuInxULCKkVseR5iQP0puFphXFhHeBZ7nkIcmhKUXLSB-LQHy0&s=10',
+                content: `El conjunto balearico se encuentra a dos puntos de la zona alta, una situación que parecía lejana tras el difícil arranque liguero. Esta semana recibe la visita de un Murcia Imperial sin rumbo.
+
+El entrenador del Atlético Baleares, Óscar Troya, se mostró satisfecho con el trabajo de sus jugadores durante toda la semana. El técnico no quiere volver a repetir el error de hace dos jornadas ante La Nucía, un equipo que llegaba al encuentro tras encadenar varias derrotas seguidas.
+
+<strong>Partido a partido</strong>
+
+<strong>"A mí las rachas a favor, en contra, las mías o las de los contrarios no me importan"</strong>, aseguró el técnico ante la prensa. Troya recordó aquel tropiezo en casa como aviso para su plantilla. <strong>"La Nucía venía en una racha negativa y nosotros no logramos puntuar ese día"</strong>, señaló Troya.
+
+El técnico balearico insistió en que mirar la tabla sería un fallo grave antes de recibir al conjunto grana. <strong>"Es un rival que, si vamos a la clasificación, nos vamos a equivocar"</strong>, advirtió.
+
+<strong>"Es un rival dinámico, con mucho desparpajo en los últimos metros"</strong>, apuntó Troya sobre las virtudes del adversario. También destacó la capacidad competitiva del Murcia Imperial, que la pasada jornada jugó muchos minutos con un hombre menos y tuvo opciones reales de empatar su partido. <strong>"Nos va a obligar a estar perfectos en lo que queremos, y queremos lograr esa perfección para poder ganar"</strong>, aseguró el antiguo entrenador del Poblense.
+
+<strong>La enfermería de cada vez más vacía</strong>
+
+En cuanto al número de bajas y altas, el vestuario recupera efectivos importantes para esta jornada. Tras el regreso de Martí Payeras la semana pasada, Alberto también está ya disponible para entrar en la lista. De este modo, sólo quedan fuera de la convocatoria Axel Bejarano por lesión y nadie por sanción.
+
+Troya contará con veinte futbolistas listos para competir este domingo. <strong>"Cuantos más seamos, más competencia interna y más exigencia habrá entre ellos; el beneficiado es el equipo"</strong>, valoró el míster.
+
+<strong>Hay que ganarse el puesto</strong>
+
+También hubo preguntas por la gestión de los minutos de jugadores que llevan tiempo parados, como Payeras o Alberto, el entrenador fue directo. <strong>"No la gestiono porque yo lo que quiero es ganar, y para ganar tengo que poner a los que mejor están"</strong>.
+
+Troya descartó planes de regreso inmediatos y puso como ejemplo el caso reciente de Hugo Anglada, quien pasó de jugar media hora tras su alta médica a disputar tres partidos completos seguidos. <strong>"Eso no se puede estructurar ni organizar, tendrán que ir cogiendo dinámica conforme la competición y los entrenamientos lo permitan"</strong>, añadió con rostro serio.
+
+<strong>No hay nadie indiscutible</strong>
+
+Otro nombre propio en la sala de prensa fue el de la principal figura de este Baleares, Florin Andone, que vuelve tras cumplir sanción. Aunque el delantero es una pieza clave, Troya quiso poner el foco en el grupo por encima de cualquier individualidad. <strong>"Nadie es tan bueno como todos juntos, no hay ningún individuo que esté por encima del resto"</strong>, intentando demostrar que el mejor equipo son todos los jugadores unidos.
+
+El entrenador insistió en que el éxito del Baleares pasa por el esfuerzo colectivo. <strong>"Somos buenos cuando todos sumamos, corremos, luchamos y tenemos el balón"</strong>, dijo, dejando en el aire si el atacante rumano partirá de inicio el domingo.
+
+Además, recordó que ganar en Elche no va a esconder los fallos del equipo. <strong>"Soy exigente, a mí no me engaña el resultado"</strong>, comentó Troya.
+
+El encuentro tendrá además un componente emotivo especial para la entidad. El club celebra su 106 aniversario y el Estadio Balear vivirá su primer partido tras la fecha histórica. Troya confesó lo que siente cada vez que acude al campo. <strong>"Vengo los domingos de casa en coche, unos veinte minutos, y vengo con la piel de gallina por lo que representa jugar en el Estadio Balear con nuestra gente"</strong>.
+
+El técnico
 
 
         <!-- PRESENTATION VIDEO SECTION -->
